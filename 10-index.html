@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAMT — Cold drip, roasted in Cairo</title>
+<meta name="description" content="SAMT is a slow coffee house in Cairo. Cold drip concentrate, sixteen hours, one tower. Roasted in small batches every Monday.">
+<meta name="theme-color" content="#efe7d8">
+<meta property="og:title" content="SAMT — Wake the beans.">
+<meta property="og:description" content="Cold drip, sixteen hours, one tower. Roasted in Cairo every Monday.">
+<meta property="og:image" content="hero-4.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#efe7d8; --paper:#f7f2e8; --ink:#141110; --ink-2:#4c443c; --ink-3:#8b8175;
+  --gold:#a3803f; --coffee:#2a1810; --line:rgba(20,17,16,.16); --line-2:rgba(20,17,16,.07);
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --ui:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --pad:20px; --nav:64px;
+  --ease:cubic-bezier(.22,.61,.24,1); --out:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bone);color:var(--ink);font-family:var(--ui);font-weight:400;font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--coffee);color:var(--paper)}
+
+.grain{display:none}
+
+/* cursor */
+.cursor{position:fixed;top:0;left:0;width:9px;height:9px;border-radius:50%;background:var(--ink);z-index:80;
+  pointer-events:none;transform:translate3d(-50%,-50%,0);transition:width .3s var(--ease),height .3s var(--ease),background-color .3s,opacity .3s;opacity:0;mix-blend-mode:difference}
+.cursor.on{opacity:1}
+.cursor.grow{width:54px;height:54px;background:#fff}
+@media(hover:none){.cursor{display:none}}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:50;display:flex;align-items:center;
+  justify-content:space-between;padding:0 var(--pad);mix-blend-mode:difference;color:#fff;transition:opacity .35s linear,transform .55s var(--out);will-change:opacity,transform}
+.nav.hide{opacity:0;transform:translateY(-102%)}
+.nav__brand{font-family:var(--serif);font-size:1.6rem;letter-spacing:.16em;line-height:1}
+.nav__brand sup{font-family:var(--ui);font-size:.44rem;letter-spacing:.2em;vertical-align:super;margin-left:2px}
+.nav__links{display:none}
+.nav__right{display:flex;align-items:center;gap:14px;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase}
+.nav__cart{border:1px solid rgba(255,255,255,.5);padding:7px 11px;border-radius:99px;transition:.4s var(--ease)}
+.nav__cart.pulse{transform:scale(1.14)}
+
+/* hero */
+.hero{position:relative;height:165svh}
+.hero__pin{position:sticky;top:0;height:100svh;overflow:hidden;background:#e8dfcd}
+.hero__media{position:absolute;inset:0;background:url(hero-4.jpg) 50% 40%/cover no-repeat}
+.hero__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;
+  transform:scale(1.14);transform-origin:50% 60%;will-change:transform,opacity}
+.hero__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,16,.52) 0%,rgba(20,17,16,.10) 34%,rgba(20,17,16,.06) 62%,rgba(20,17,16,.78) 100%)}
+.hero__title{position:absolute;left:var(--pad);right:var(--pad);top:calc(var(--nav) + 12px);margin:0;transform-origin:0 0;
+  font-family:var(--serif);font-weight:400;color:#fff;font-size:clamp(3.3rem,17.2vw,11.5rem);line-height:.85;
+  letter-spacing:-.038em;text-shadow:0 2px 30px rgba(20,17,16,.28);will-change:transform,opacity}
+.hero__title .ln{display:block;overflow:hidden;padding-bottom:.02em}
+.hero__title .ln > span{display:block;transform:translateY(104%);transition:transform 1.15s var(--out)}
+.hero__title .ln:nth-child(2) > span{transition-delay:.10s}
+.hero__title .ln:nth-child(3) > span{transition-delay:.20s}
+.is-ready .hero__title .ln > span{transform:none}
+.hero__title em{font-style:italic;color:#f3e3c4}
+.hero__foot{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(22px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column-reverse;align-items:flex-start;gap:12px;color:#fff}
+.hero__lede{max-width:17rem;font-size:.76rem;line-height:1.45;color:rgba(255,255,255,.9);margin:0}
+.hero__specs{display:flex;gap:22px;text-align:left}
+.hero__spec b{display:block;font-family:var(--serif);font-size:1.35rem;line-height:1;font-weight:400}
+.hero__spec span{font-size:.5rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.66)}
+.hero__bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.16)}
+.hero__bar i{display:block;height:100%;width:0;background:var(--gold);transform-origin:0 50%}
+
+/* process stack */
+.stack{background:var(--coffee);color:var(--paper);padding:56px 0 0}
+.stack__head{padding:0 var(--pad) 26px}
+.stack__head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,9.5vw,4.4rem);line-height:.94;margin:0;letter-spacing:-.02em}
+.panel{position:relative;min-height:86svh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 var(--pad) 30px;margin:0 0 10px;overflow:hidden}
+.panel__media{position:absolute;inset:0;overflow:hidden}
+.panel__media img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,24,16,.42) 0%,rgba(42,24,16,.02) 34%,rgba(42,24,16,.55) 74%,rgba(42,24,16,.95) 100%)}
+.panel__cap{position:relative;z-index:3;text-shadow:0 2px 22px rgba(42,24,16,.55)}
+.panel__num{font-size:.55rem;letter-spacing:.34em;color:var(--gold);display:block;margin-bottom:10px}
+.panel h3{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,9.5vw,4.2rem);line-height:.96;margin:0 0 10px;letter-spacing:-.02em}
+.panel p{margin:0;max-width:24rem;font-size:.85rem;color:rgba(247,242,232,.9);line-height:1.6}
+
+/* horizontal gallery */
+.gal{position:relative;background:var(--bone);padding:calc(var(--nav) + 30px) 0 36px}
+.gal__pin{position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.marquee{background:var(--ink);color:var(--bone);overflow:hidden;padding:13px 0}
+.marquee__in{display:flex;align-items:center;gap:30px;width:max-content;white-space:nowrap;font-family:var(--serif);font-size:1.55rem;letter-spacing:.01em;animation:mq 26s linear infinite}
+.marquee__in i{color:var(--gold);font-style:normal;font-size:.8rem}
+@keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.hero__vid{position:absolute;top:-2px;left:-2px;width:calc(100% + 4px);height:calc(100% + 4px);object-fit:cover;object-position:50% 40%;transform:translateZ(0);backface-visibility:hidden}
+.gal__head{display:flex;align-items:baseline;justify-content:space-between;padding:0 var(--pad) 16px}
+.gal__head h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,7.5vw,3rem);margin:0;line-height:1}
+.gal__head span{font-size:.52rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-3)}
+.gal__track{display:flex;gap:12px;padding:0 var(--pad);will-change:transform;transition:transform 1.05s cubic-bezier(.22,1,.36,1)}
+.gal__item{position:relative;flex:0 0 auto;height:56svh;width:auto;aspect-ratio:3/4;max-width:520px;overflow:hidden;background:#e2d9c7}
+.gal__item::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(180deg,rgba(20,17,16,0),rgba(20,17,16,.62));pointer-events:none}
+.gal__item img{width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+.gal__item figcaption{position:absolute;left:12px;bottom:10px;z-index:2;color:#fff;font-size:.55rem;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.gal__item b{position:absolute;right:12px;top:10px;z-index:2;color:#fff;font-family:var(--serif);font-size:1rem;font-weight:400;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+.gal__rail{height:2px;background:rgba(20,17,16,.14);margin:18px var(--pad) 0;position:relative;overflow:hidden}
+.gal__rail i{position:absolute;left:0;top:0;bottom:0;width:18%;background:var(--ink)}
+
+/* statement */
+.statement{padding:64px var(--pad) 54px;background:var(--bone)}
+.eyebrow{font-size:.55rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+.statement h2{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,15vw,9rem);line-height:.86;letter-spacing:-.03em;margin:0 0 22px}
+.statement h2 em{font-style:italic}
+.statement p{max-width:26rem;color:var(--ink-2);font-size:.95rem;line-height:1.7;margin:0 0 34px}
+.specs{border-top:1px solid var(--line)}
+.specs div{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.specs dt{font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-3);margin:0}
+.specs dd{margin:0;font-family:var(--serif);font-size:1.5rem}
+.specs dd small{font-family:var(--ui);font-size:.6rem;letter-spacing:.18em;color:var(--ink-3);margin-left:4px}
+
+/* shop */
+.shop{padding:52px 0 64px;background:var(--paper);border-top:1px solid var(--line)}
+.shop__head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:0 var(--pad) 24px}
+.shop__head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,9vw,3.4rem);line-height:.95;margin:0}
+.shop__head span{font-size:.55rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.cards{display:grid;grid-template-columns:1fr;gap:0}
+.card{border-top:1px solid var(--line);padding:18px var(--pad) 26px}
+.card__media{position:relative;overflow:hidden;background:#e6ddcb;aspect-ratio:4/5}
+.card__media img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.1s var(--out)}
+.card:hover .card__media img{transform:scale(1.11)}
+.card__idx{position:absolute;top:10px;left:10px;font-size:.5rem;letter-spacing:.22em;color:#fff;mix-blend-mode:difference}
+.card__row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:14px}
+.card__name{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin:0;line-height:1.1}
+.card__price{font-size:.72rem;letter-spacing:.14em;color:var(--ink-2)}
+.card__meta{margin:6px 0 14px;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+.card__add{display:flex;align-items:center;justify-content:space-between;width:100%;border:1px solid var(--ink);
+  padding:13px 16px;font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;transition:.45s var(--ease)}
+.card__add:hover{background:var(--ink);color:var(--paper)}
+.card__add b{font-family:var(--serif);font-size:1rem;font-weight:400;letter-spacing:0}
+
+/* ritual */
+.ritual{position:relative;background:var(--coffee);color:var(--paper);padding:0 0 62px}
+.ritual__media{height:62svh;overflow:hidden}
+.ritual__media img{width:100%;height:100%;object-fit:cover;opacity:.94;transform:scale(1.08)}
+.ritual__body{padding:30px var(--pad) 0}
+.ritual blockquote{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,9.6vw,3.6rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 16px}
+.ritual blockquote em{font-style:italic;color:#e8cf9f}
+.ritual p{margin:0;max-width:24rem;font-size:.84rem;line-height:1.7;color:rgba(247,242,232,.72)}
+
+/* marquee */
+.marquee{overflow:hidden;background:var(--ink);color:var(--paper);padding:14px 0;white-space:nowrap}
+.marquee__row{display:inline-flex;gap:28px;animation:slide 26s linear infinite;will-change:transform}
+.marquee span{font-family:var(--serif);font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase}
+.marquee i{color:var(--gold);font-style:normal}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* footer */
+.foot{background:var(--bone);padding:56px var(--pad) calc(28px + env(safe-area-inset-bottom))}
+.foot h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,10vw,4rem);line-height:.95;margin:0 0 18px}
+.foot form{display:flex;border-bottom:1px solid var(--ink);margin:0 0 36px}
+.foot input{flex:1;border:0;background:none;padding:12px 0;font-size:.9rem;outline:none}
+.foot button{font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;padding:0 4px}
+.foot__word{font-family:var(--serif);font-size:clamp(4.4rem,26vw,13rem);line-height:.8;letter-spacing:-.03em;margin:0 0 22px}
+.foot__legal{display:flex;flex-wrap:wrap;gap:14px;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);z-index:70;background:var(--ink);color:var(--paper);
+  padding:12px 18px;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;transition:transform .55s var(--out)}
+.toast.on{transform:translate(-50%,0)}
+
+/* reveals */
+[data-rv]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--out),transform .9s var(--out)}
+[data-rv].in{opacity:1;transform:none}
+[data-mask]{clip-path:inset(0 0 100% 0);transition:clip-path 1.15s var(--out)}
+[data-mask].in{clip-path:inset(0 0 0 0)}
+
+@media(min-width:760px){
+  :root{--pad:44px}
+  .nav__links{display:flex;gap:26px;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase}
+  .hero__title{font-size:clamp(6rem,12.5vw,13rem)}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .card{border-left:1px solid var(--line)}
+  .card:first-child{border-left:0}
+  .ritual{display:grid;grid-template-columns:1.1fr .9fr;align-items:center}
+  .ritual__media{height:100svh}
+  .process__cap{bottom:96px}
+  .gal__item{width:38vw}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .hero__title .ln > span{transform:none}
+  [data-rv]{opacity:1;transform:none}
+  [data-mask]{clip-path:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top">SAMT<sup>®</sup></a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#shop">Shop</a><a href="#gallery">Gallery</a><a href="#process">Process</a><a href="#join">Journal</a>
+  </nav>
+  <div class="nav__right"><span id="cartCount" class="nav__cart">Bag 0</span></div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero__pin">
+    <div class="hero__media">
+      <video id="heroVid" class="hero__vid" autoplay muted loop playsinline preload="auto" aria-label="Cold drip tower, coffee dripping into the carafe">
+        <source src="hero-loop.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <h1 class="hero__title"><span class="ln"><span>WAKE</span></span><span class="ln"><span>THE</span></span><span class="ln"><span><em>BEANS.</em></span></span></h1>
+    <div class="hero__foot">
+      <p class="hero__lede">Cold drip. Sixteen hours, one tower, nothing hurried.</p>
+      <div class="hero__specs">
+        <div class="hero__spec"><b>16</b><span>hours</span></div>
+        <div class="hero__spec"><b>1:8</b><span>ratio</span></div>
+        <div class="hero__spec"><b>4°</b><span>celsius</span></div>
+      </div>
+    </div>
+    <div class="hero__bar" aria-hidden="true"><i id="heroBar"></i></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__in"><span>Sixteen hours</span><i>&bull;</i><span>Cold drip</span><i>&bull;</i><span>Guji, natural</span><i>&bull;</i><span>Roasted Mondays</span><i>&bull;</i><span>Cairo</span><i>&bull;</i><span>Nothing hurried</span><i>&bull;</i><span>Sixteen hours</span><i>&bull;</i><span>Cold drip</span><i>&bull;</i><span>Guji, natural</span><i>&bull;</i><span>Roasted Mondays</span><i>&bull;</i><span>Cairo</span><i>&bull;</i><span>Nothing hurried</span><i>&bull;</i></div>
+</div>
+
+<section class="stack" id="process">
+  <div class="stack__head">
+    <p class="eyebrow" data-rv>The process</p>
+    <h2 data-rv>Sixteen hours,<br>frame by frame.</h2>
+  </div>
+  <figure class="panel">
+    <div class="panel__media" data-mask><img src="c2.jpg" alt="Beans blooming under cold water" data-parallax="0.05"></div>
+    <figcaption class="panel__cap"><span class="panel__num">01 — The bloom</span><h3>Beans bloom<br>under cold water.</h3><p>Thirty grams, coarsely ground, woken slowly. No pressure, no heat, nothing forced.</p></figcaption>
+  </figure>
+  <figure class="panel">
+    <div class="panel__media" data-mask><img src="hero-3.jpg" alt="Coffee dripping through the glass neck" data-parallax="0.05"></div>
+    <figcaption class="panel__cap"><span class="panel__num">02 — The drip</span><h3>One drop<br>every two seconds.</h3><p>Sixteen hours of patience. The tower does the work while the room stays quiet.</p></figcaption>
+  </figure>
+  <figure class="panel">
+    <div class="panel__media" data-mask><img src="hero-4.jpg" alt="Coffee filling the glass carafe" data-parallax="0.05"></div>
+    <figcaption class="panel__cap"><span class="panel__num">03 — The fill</span><h3>The carafe<br>takes its time.</h3><p>Dark, heavy and sweet. This is the part nobody can hurry.</p></figcaption>
+  </figure>
+  <figure class="panel">
+    <div class="panel__media" data-mask><img src="cup.jpg" alt="Cappuccino with latte art" data-parallax="0.05"></div>
+    <figcaption class="panel__cap"><span class="panel__num">04 — The cup</span><h3>Nothing bitter.<br>Nothing rushed.</h3><p>Cut it with water, milk or a single cube of ice.</p></figcaption>
+  </figure>
+</section>
+
+<section class="gal" id="gallery">
+  <div class="gal__pin">
+    <div class="gal__head"><h2>Inside the tower</h2><span>Auto &#8594;</span></div>
+    <div class="gal__track" id="galTrack">
+      <figure class="gal__item"><img src="hero-1.jpg" alt="Empty tower"><figcaption>The tower, dry</figcaption><b>01</b></figure>
+      <figure class="gal__item"><img src="c2.jpg" alt="Beans and water"><figcaption>The bloom</figcaption><b>02</b></figure>
+      <figure class="gal__item"><img src="hero-3.jpg" alt="Dripping"><figcaption>One drop at a time</figcaption><b>03</b></figure>
+      <figure class="gal__item"><img src="hero-4.jpg" alt="Carafe"><figcaption>Sixteen hours in</figcaption><b>04</b></figure>
+      <figure class="gal__item"><img src="beans.jpg" alt="Beans"><figcaption>Guji, natural</figcaption><b>05</b></figure>
+      <figure class="gal__item"><img src="cup.jpg" alt="Cup"><figcaption>The cup</figcaption><b>06</b></figure>
+      <figure class="gal__item"><img src="bag.jpg" alt="Bag"><figcaption>Cold drip, bottled</figcaption><b>07</b></figure>
+    </div>
+    <div class="gal__rail"><i id="galRail"></i></div>
+  </div>
+</section>
+
+<section class="statement">
+  <p class="eyebrow" data-rv>Slow is smooth</p>
+  <h2 data-rv>Sixteen hours<br>for one <em>cup.</em></h2>
+  <p data-rv>We built the tower in 2019 and never changed it. Water moves one drop at a time through coffee ground coarse as sea salt. What comes out is sweet, dark and low in acid — a concentrate you cut with water, milk or ice.</p>
+  <dl class="specs" data-rv>
+    <div><dt>Grind</dt><dd>Coarse <small>sea salt</small></dd></div>
+    <div><dt>Time</dt><dd data-count="16">0<small>hours</small></dd></div>
+    <div><dt>Ratio</dt><dd>1:8</dd></div>
+    <div><dt>Water</dt><dd data-count="4">0<small>celsius</small></dd></div>
+    <div><dt>Yield</dt><dd data-count="750">0<small>ml</small></dd></div>
+  </dl>
+</section>
+
+<section class="shop" id="shop">
+  <div class="shop__head">
+    <h2 data-rv>The shelf</h2>
+    <span data-rv>Roasted Mondays · Cairo</span>
+  </div>
+  <div class="cards">
+    <article class="card" data-rv>
+      <div class="card__media" data-mask><img src="beans.jpg" alt="Dark roasted coffee beans"><span class="card__idx">01</span></div>
+      <div class="card__row"><h3 class="card__name">Guji Natural</h3><span class="card__price">$18</span></div>
+      <p class="card__meta">250 g · whole bean</p>
+      <button class="card__add" data-add="Guji Natural" data-cursor>Add to bag <b>+</b></button>
+    </article>
+    <article class="card" data-rv>
+      <div class="card__media" data-mask><img src="bag.jpg" alt="Matte black coffee bag"><span class="card__idx">02</span></div>
+      <div class="card__row"><h3 class="card__name">Cold Drip</h3><span class="card__price">$22</span></div>
+      <p class="card__meta">750 ml · concentrate</p>
+      <button class="card__add" data-add="Cold Drip" data-cursor>Add to bag <b>+</b></button>
+    </article>
+    <article class="card" data-rv>
+      <div class="card__media" data-mask><img src="hero-1.jpg" alt="Empty brass and glass tower"><span class="card__idx">03</span></div>
+      <div class="card__row"><h3 class="card__name">The Tower</h3><span class="card__price">$180</span></div>
+      <p class="card__meta">Brass · glass · 750 ml</p>
+      <button class="card__add" data-add="The Tower" data-cursor>Add to bag <b>+</b></button>
+    </article>
+  </div>
+</section>
+
+<section class="ritual" id="ritual">
+  <div class="ritual__media" data-mask><img src="cup.jpg" alt="Cappuccino, latte art rosetta"></div>
+  <div class="ritual__body">
+    <blockquote data-rv>Make time<br><em>taste better.</em></blockquote>
+    <p data-rv>Cut the concentrate three to one with cold water, or pour it over a single ice cube and drink it like a whisky. It keeps five days in the fridge. It does not need you to be in a hurry.</p>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__row">
+    <span>Slow is smooth</span><i>✦</i><span>Roasted Mondays</span><i>✦</i><span>Cairo since 2019</span><i>✦</i>
+    <span>Slow is smooth</span><i>✦</i><span>Roasted Mondays</span><i>✦</i><span>Cairo since 2019</span><i>✦</i>
+  </div>
+</div>
+
+<footer class="foot" id="join">
+  <p class="eyebrow">The list</p>
+  <h2 data-rv>One letter,<br>every Monday.</h2>
+  <form onsubmit="event.preventDefault();this.reset();toast('You are on the list')">
+    <input type="email" placeholder="your@email.com" aria-label="Email" required>
+    <button type="submit" data-cursor>Join</button>
+  </form>
+  <p class="foot__word" data-rv>SAMT</p>
+  <div class="foot__legal"><span>Demo storefront</span><span>Cold drip</span><span>Cairo, EG</span><span>© 2026</span></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var body=document.body;
+  requestAnimationFrame(function(){ body.classList.add('is-ready'); });
+
+  /* smooth scroll */
+  try{
+    if(window.Lenis && !reduce){
+      var lenis=new Lenis({duration:1.05,smoothWheel:true,wheelMultiplier:1,touchMultiplier:1.6});
+      (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(0);
+    }
+  }catch(e){}
+
+  /* cursor */
+  var cur=document.getElementById('cursor'), cx=0, cy=0, tx=0, ty=0;
+  if(cur && matchMedia('(hover:hover)').matches){
+    addEventListener('pointermove',function(e){ tx=e.clientX; ty=e.clientY; cur.classList.add('on'); });
+    (function loop(){ cx+=(tx-cx)*.18; cy+=(ty-cy)*.18;
+      cur.style.transform='translate3d('+cx+'px,'+cy+'px,0) translate(-50%,-50%)'; requestAnimationFrame(loop); })();
+    document.querySelectorAll('a,button,[data-cursor]').forEach(function(el){
+      el.addEventListener('pointerenter',function(){cur.classList.add('grow')});
+      el.addEventListener('pointerleave',function(){cur.classList.remove('grow')});
+    });
+  }
+
+  /* toast + cart */
+  var toastEl=document.getElementById('toast'), tTimer;
+  function toast(msg){ toastEl.textContent=msg; toastEl.classList.add('on'); clearTimeout(tTimer);
+    tTimer=setTimeout(function(){ toastEl.classList.remove('on'); },2200); }
+  window.toast=toast;
+  var cart=0, cartEl=document.getElementById('cartCount');
+  document.querySelectorAll('[data-add]').forEach(function(b){
+    b.addEventListener('click',function(){
+      cart++; cartEl.textContent='Bag '+cart;
+      cartEl.classList.add('pulse'); setTimeout(function(){cartEl.classList.remove('pulse')},420);
+      toast(b.getAttribute('data-add')+' added');
+    });
+  });
+
+  /* refs */
+  var hero=document.querySelector('.hero'), navEl=document.getElementById('nav'), lastY=0;
+  var heroTitle=document.querySelector('.hero__title'), heroBar=document.getElementById('heroBar');
+  var gal=document.getElementById('gallery'), galTrack=document.getElementById('galTrack'), galRail=document.getElementById('galRail');
+  var galItems=[].slice.call(document.querySelectorAll('.gal__item')), gi=0;
+  var cur_cap=-1, ticking=false;
+
+  function prog(el){
+    var r=el.getBoundingClientRect(), h=el.offsetHeight-innerHeight;
+    if(h<=0) return 0;
+    return Math.min(1,Math.max(0,-r.top/h));
+  }
+  function galMax(){ return Math.max(0, galTrack.scrollWidth - innerWidth); }
+  function galStep(){
+    var step=galItems.length?galItems[0].offsetWidth+12:0, max=galMax();
+    gi++;
+    if(gi*step>max+4){ gi=0; }
+    var x=Math.min(gi*step,max);
+    galTrack.style.transform='translate3d('+(-x)+'px,0,0)';
+    if(galRail) galRail.style.width=(18+(max?x/max:0)*82)+'%';
+  }
+  setInterval(galStep,3400);
+  function frame(){
+    ticking=false;
+    var p=prog(hero);
+    if(!reduce){
+      heroTitle.style.transform='translateY('+(p*-40)+'px)';
+      heroTitle.style.opacity=String(1-Math.max(0,(p-0.5))/0.45);
+      heroBar.style.width=(p*100)+'%';
+      var hr=hero.getBoundingClientRect();
+      var y=window.scrollY||0;
+      if(y>lastY+3 && y>140){ navEl.classList.add('hide'); }
+      else if(y<lastY-6 || y<120){ navEl.classList.remove('hide'); }
+      lastY=y;
+    }
+    reveals();
+    /* parallax */
+    px.forEach(function(el){
+      var r=el.getBoundingClientRect(), mid=r.top+r.height/2-innerHeight/2;
+      el.style.transform='translateY('+(mid*-parseFloat(el.dataset.parallax))+'px) scale(1.08)';
+    });
+  }
+  var px=[].slice.call(document.querySelectorAll('[data-parallax]'));
+  var revEls=[].slice.call(document.querySelectorAll('[data-rv],[data-mask]'));
+  function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(frame); } }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',function(){ gi=0; galTrack.style.transform='translate3d(0,0,0)'; onScroll(); });
+  reveals(); frame();
+  addEventListener('load',function(){ reveals(); frame(); });
+
+  /* reveals + counters */
+  function reveals(){
+    if(!revEls) return;
+    for(var i=revEls.length-1;i>=0;i--){
+      var el=revEls[i], r=el.getBoundingClientRect();
+      if(r.top < innerHeight*0.92 && r.bottom > -40){
+        el.classList.add('in');
+        if(el.hasAttribute('data-count')) count(el);
+        el.querySelectorAll('[data-count]').forEach(count);
+        revEls.splice(i,1);
+      }
+    }
+  }
+  function count(el){
+    if(el.dataset.done) return; el.dataset.done='1';
+    var target=+el.dataset.count, small=el.querySelector('small');
+    var smallHTML=small?small.outerHTML:'', t0=performance.now();
+    (function step(t){
+      var k=Math.min(1,(t-t0)/1100), e=1-Math.pow(1-k,3);
+      el.innerHTML=Math.round(target*e)+smallHTML;
+      if(k<1) requestAnimationFrame(step);
+    })(t0);
+  }
+})();
+</script>
+</body>
+</html>
