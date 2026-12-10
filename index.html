@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta name="build" content="samt-coffee-google-v1">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SAMT — Cold drip, roasted in Cairo</title>
@@ -53,7 +54,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* hero */
 .hero{position:relative;height:165svh}
 .hero__pin{position:sticky;top:0;height:100svh;overflow:hidden;background:#e8dfcd}
-.hero__media{position:absolute;inset:0;background:url(hero-4.jpg) 50% 40%/cover no-repeat}
+.hero__media{position:absolute;inset:0;background:url(1-g1.jpg?v=2) 50% 42%/cover no-repeat;will-change:transform}
+@keyframes heroDrift{from{transform:scale(1)}to{transform:scale(1.07)}}
 .hero__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;
   transform:scale(1.14);transform-origin:50% 60%;will-change:transform,opacity}
 .hero__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,16,.52) 0%,rgba(20,17,16,.10) 34%,rgba(20,17,16,.06) 62%,rgba(20,17,16,.78) 100%)}
@@ -96,7 +98,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .marquee__in{display:flex;align-items:center;gap:30px;width:max-content;white-space:nowrap;font-family:var(--serif);font-size:1.55rem;letter-spacing:.01em;animation:mq 26s linear infinite}
 .marquee__in i{color:var(--gold);font-style:normal;font-size:.8rem}
 @keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-.hero__vid{position:absolute;top:-2px;left:-2px;width:calc(100% + 4px);height:calc(100% + 4px);object-fit:cover;object-position:50% 40%;transform:translateZ(0);backface-visibility:hidden}
+.hero__vid{position:absolute;top:-2px;left:-2px;width:calc(100% + 4px);height:calc(100% + 4px);object-fit:cover;object-position:50% 40%;transform-origin:50% 40%;backface-visibility:hidden;animation:heroDrift 18s ease-in-out infinite alternate;will-change:transform}
 .gal__head{display:flex;align-items:baseline;justify-content:space-between;padding:0 var(--pad) 16px}
 .gal__head h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,7.5vw,3rem);margin:0;line-height:1}
 .gal__head span{font-size:.52rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-3)}
@@ -189,10 +191,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .gal__item{width:38vw}
 }
 @media(prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  .hero__title .ln > span{transform:none}
-  [data-rv]{opacity:1;transform:none}
-  [data-mask]{clip-path:none}
+  html:not(.motion-on) .hero__vid{animation-duration:34s!important}
+  html:not(.motion-on) .marquee__in{animation-duration:26s!important}
+  html:not(.motion-on) *{transition-duration:.9s!important}
 }
 </style>
 </head>
@@ -211,9 +212,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <section class="hero" id="top">
   <div class="hero__pin">
     <div class="hero__media">
-      <video id="heroVid" class="hero__vid" autoplay muted loop playsinline preload="auto" aria-label="Cold drip tower, coffee dripping into the carafe">
-        <source src="hero-loop.mp4" type="video/mp4">
-      </video>
+      <img id="heroVid" class="hero__vid" src="1-g1.jpg?v=2" alt="Cold drip tower on a dark wooden counter, daylight through an arched window" style="object-position:50% 46%">
     </div>
     <div class="hero__shade" aria-hidden="true"></div>
     <h1 class="hero__title"><span class="ln"><span>WAKE</span></span><span class="ln"><span>THE</span></span><span class="ln"><span><em>BEANS.</em></span></span></h1>
@@ -239,19 +238,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <h2 data-rv>Sixteen hours,<br>frame by frame.</h2>
   </div>
   <figure class="panel">
-    <div class="panel__media" data-mask><img src="c2.jpg" alt="Beans blooming under cold water" data-parallax="0.10"></div>
+    <div class="panel__media" data-mask><img src="3-g3.jpg?v=2" alt="Roasted beans spilling from a burlap sack" data-parallax="0.10" style="object-position:50% 42%"></div>
     <figcaption class="panel__cap"><span class="panel__num">01 — The bloom</span><h3>Beans bloom<br>under cold water.</h3><p>Thirty grams, coarsely ground, woken slowly. No pressure, no heat, nothing forced.</p></figcaption>
   </figure>
   <figure class="panel">
-    <div class="panel__media" data-mask><img src="hero-3.jpg" alt="Coffee dripping through the glass neck" data-parallax="0.16"></div>
+    <div class="panel__media" data-mask><img src="1-g1.jpg?v=2" alt="Cold drip tower, water passing through the grounds" data-parallax="0.16" style="object-position:50% 34%"></div>
     <figcaption class="panel__cap"><span class="panel__num">02 — The drip</span><h3>One drop<br>every two seconds.</h3><p>Sixteen hours of patience. The tower does the work while the room stays quiet.</p></figcaption>
   </figure>
   <figure class="panel">
-    <div class="panel__media" data-mask><img src="hero-4.jpg" alt="Coffee filling the glass carafe" data-parallax="0.12"></div>
+    <div class="panel__media" data-mask><img src="1-g1.jpg?v=2" alt="Coffee gathering in the glass carafe" data-parallax="0.12" style="object-position:50% 84%;transform:scale(1.18)"></div>
     <figcaption class="panel__cap"><span class="panel__num">03 — The fill</span><h3>The carafe<br>takes its time.</h3><p>Dark, heavy and sweet. This is the part nobody can hurry.</p></figcaption>
   </figure>
   <figure class="panel">
-    <div class="panel__media" data-mask><img src="cup.jpg" alt="Cappuccino with latte art" data-parallax="0.20"></div>
+    <div class="panel__media" data-mask><img src="2-g2.jpg?v=2" alt="Ceramic cup of black coffee on a worn wooden table" data-parallax="0.20" style="object-position:50% 46%"></div>
     <figcaption class="panel__cap"><span class="panel__num">04 — The cup</span><h3>Nothing bitter.<br>Nothing rushed.</h3><p>Cut it with water, milk or a single cube of ice.</p></figcaption>
   </figure>
 </section>
@@ -260,13 +259,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="gal__pin">
     <div class="gal__head"><h2>Inside the tower</h2><span>Auto &#8594;</span></div>
     <div class="gal__track" id="galTrack">
-      <figure class="gal__item"><img src="hero-1.jpg" alt="Empty tower"><figcaption>The tower, dry</figcaption><b>01</b></figure>
-      <figure class="gal__item"><img src="c2.jpg" alt="Beans and water"><figcaption>The bloom</figcaption><b>02</b></figure>
-      <figure class="gal__item"><img src="hero-3.jpg" alt="Dripping"><figcaption>One drop at a time</figcaption><b>03</b></figure>
-      <figure class="gal__item"><img src="hero-4.jpg" alt="Carafe"><figcaption>Sixteen hours in</figcaption><b>04</b></figure>
-      <figure class="gal__item"><img src="beans.jpg" alt="Beans"><figcaption>Guji, natural</figcaption><b>05</b></figure>
-      <figure class="gal__item"><img src="cup.jpg" alt="Cup"><figcaption>The cup</figcaption><b>06</b></figure>
-      <figure class="gal__item"><img src="bag.jpg" alt="Bag"><figcaption>Cold drip, bottled</figcaption><b>07</b></figure>
+      <figure class="gal__item"><img src="1-g1.jpg?v=2" alt="Cold drip tower"><figcaption>The tower</figcaption><b>01</b></figure>
+      <figure class="gal__item"><img src="2-g2.jpg?v=2" alt="Cup of coffee"><figcaption>The cup</figcaption><b>02</b></figure>
+      <figure class="gal__item"><img src="3-g3.jpg?v=2" alt="Roasted beans"><figcaption>Guji, natural</figcaption><b>03</b></figure>
     </div>
     <div class="gal__rail"><i id="galRail"></i></div>
   </div>
@@ -292,19 +287,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </div>
   <div class="cards">
     <article class="card" data-rv>
-      <div class="card__media" data-mask><img src="beans.jpg" alt="Dark roasted coffee beans" data-parallax="0.08"><span class="card__idx">01</span></div>
+      <div class="card__media" data-mask><img src="3-g3.jpg?v=2" alt="Dark roasted coffee beans" data-parallax="0.08" style="object-position:50% 45%"><span class="card__idx">01</span></div>
       <div class="card__row"><h3 class="card__name">Guji Natural</h3><span class="card__price">$18</span></div>
       <p class="card__meta">250 g · whole bean</p>
       <button class="card__add" data-add="Guji Natural" data-cursor>Add to bag <b>+</b></button>
     </article>
     <article class="card" data-rv>
-      <div class="card__media" data-mask><img src="bag.jpg" alt="Matte black coffee bag" data-parallax="0.14"><span class="card__idx">02</span></div>
+      <div class="card__media" data-mask><img src="2-g2.jpg?v=2" alt="Brewed coffee in a stoneware cup" data-parallax="0.14" style="object-position:50% 48%"><span class="card__idx">02</span></div>
       <div class="card__row"><h3 class="card__name">Cold Drip</h3><span class="card__price">$22</span></div>
       <p class="card__meta">750 ml · concentrate</p>
       <button class="card__add" data-add="Cold Drip" data-cursor>Add to bag <b>+</b></button>
     </article>
     <article class="card" data-rv>
-      <div class="card__media" data-mask><img src="hero-1.jpg" alt="Empty brass and glass tower" data-parallax="0.10"><span class="card__idx">03</span></div>
+      <div class="card__media" data-mask><img src="1-g1.jpg?v=2" alt="Cold drip tower on the counter" data-parallax="0.10" style="object-position:50% 40%"><span class="card__idx">03</span></div>
       <div class="card__row"><h3 class="card__name">The Tower</h3><span class="card__price">$180</span></div>
       <p class="card__meta">Brass · glass · 750 ml</p>
       <button class="card__add" data-add="The Tower" data-cursor>Add to bag <b>+</b></button>
@@ -313,7 +308,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </section>
 
 <section class="ritual" id="ritual">
-  <div class="ritual__media" data-mask><img src="cup.jpg" alt="Cappuccino, latte art rosetta" data-parallax="0.18"></div>
+  <div class="ritual__media" data-mask><img src="2-g2.jpg?v=2" alt="Black coffee in a handmade cup" data-parallax="0.18" style="object-position:50% 44%"></div>
   <div class="ritual__body">
     <blockquote data-rv>Make time<br><em>taste better.</em></blockquote>
     <p data-rv>Cut the concentrate three to one with cold water, or pour it over a single ice cube and drink it like a whisky. It keeps five days in the fridge. It does not need you to be in a hurry.</p>
@@ -344,6 +339,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <script>
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce) document.documentElement.classList.add('motion-on');
   var body=document.body;
   requestAnimationFrame(function(){ body.classList.add('is-ready'); });
 
@@ -383,7 +379,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
   /* refs */
   var hero=document.querySelector('.hero'), navEl=document.getElementById('nav'), lastY=0;
-  var heroTitle=document.querySelector('.hero__title'), heroBar=document.getElementById('heroBar'), heroVid=document.getElementById('heroVid');
+  var heroTitle=document.querySelector('.hero__title'), heroBar=document.getElementById('heroBar'), heroVid=document.getElementById('heroVid'), heroMedia=document.querySelector('.hero__media');
   var gal=document.getElementById('gallery'), galTrack=document.getElementById('galTrack'), galRail=document.getElementById('galRail');
   var galItems=[].slice.call(document.querySelectorAll('.gal__item')), gi=0;
   var cur_cap=-1, ticking=false;
@@ -406,9 +402,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   function frame(){
     ticking=false;
     var p=prog(hero);
-    if(!reduce){
-      heroTitle.style.transform='translateY('+(p*-70)+'px)';
-      if(heroVid) heroVid.style.transform='scale('+(1+p*0.09)+')';
+    {
+      var k=reduce?0.45:1;
+      heroTitle.style.transform='translateY('+(p*-70*k)+'px)';
+      if(heroMedia) heroMedia.style.transform='scale('+(1+p*0.09*k)+')';
       heroTitle.style.opacity=String(1-Math.max(0,(p-0.5))/0.45);
       heroBar.style.width=(p*100)+'%';
       var hr=hero.getBoundingClientRect();
