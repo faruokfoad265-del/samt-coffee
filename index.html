@@ -471,7 +471,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   note.name='message'; note.rows=2; note.placeholder='Anything you want to ask? (optional)';
   note.setAttribute('aria-label','Message');
   note.style.cssText='width:100%;margin:10px 0 0;padding:10px 12px;border:1px solid rgba(0,0,0,.18);background:transparent;color:inherit;font:inherit;font-size:.8rem;resize:vertical';
-  form.insertBefore(note, form.querySelector('button')||null);
+  form.parentNode.insertBefore(note, form.nextSibling);
+  note.style.cssText='display:block;width:100%;box-sizing:border-box;margin:12px 0 0;padding:11px 12px;border:1px solid rgba(0,0,0,.18);background:transparent;color:inherit;font:inherit;font-size:.8rem;resize:vertical';
+  form.style.marginBottom='12px';
   function say(t){ if(window.toast) return window.toast(t);
     var el=document.getElementById('__fmsg');
     if(!el){ el=document.createElement('div'); el.id='__fmsg';
